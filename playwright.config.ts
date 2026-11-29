@@ -25,5 +25,12 @@ export default defineConfig({
         storageState: "problem-user-state.json",
       },
     },
+    {
+      name: "chromium",
+      testMatch: "**/homework.spec.js",
+      use: {
+        ...devices["Desktop Chrome"],
+      },
+    },
   ],
 });
