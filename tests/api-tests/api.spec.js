@@ -27,11 +27,11 @@ test("POST create a new post", async ({ request }) => {
   const post = await response.json();
   expect(post.id).toEqual(expect.any(Number));
   expect(post.title).toBe("Test");
-  expect(post.body).toBe("Test");
+  expect(post.body).toBe("Test body");
   expect(post.userId).toBe(1);
 });
 
-test("PATCH update tutle", async ({ request }) => {
+test("PATCH update title", async ({ request }) => {
   const response = await request.patch(
     "https://jsonplaceholder.typicode.com/posts/1",
     {
@@ -43,6 +43,30 @@ test("PATCH update tutle", async ({ request }) => {
 
   expect(response.status()).toBe(200);
   const post = await response.json();
-  expect(post.title).toBe("Uploaded title");
-  expect(post.Id).toBe(1);
+  expect(post.title).toBe("Update title");
+  expect(post.id).toBe(1);
+});
+
+test("GET all posts", async ({ request }) => {
+  const response = await request.get(
+    "https://jsonplaceholder.typicode.com/posts"
+  );
+
+  expect(response.status()).toBe(200);
+
+  const posts = await response.json();
+
+  expect(Array.isArray(posts)).toBe(true);
+  expect(posts.length).toBeGreaterThan(0);
+
+  for (const post of posts) {
+    expect(post).toEqual(
+      expect.objectContaining({
+        id: expect.any(Number),
+        userId: expect.any(Number),
+        title: expect.any(String),
+        body: expect.any(String),
+      })
+    );
+  }
 });
